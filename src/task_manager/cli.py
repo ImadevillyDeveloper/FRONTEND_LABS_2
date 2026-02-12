@@ -1,21 +1,17 @@
-"""
-cli.py - Простой интерфейс командной строки
-"""
-
 import click
 
-@click.group()
+
+@click.group(context_settings={'help_option_names': ['-h', '--help']})
 def cli():
-    """Умный менеджер задач через командную строки"""
+    """Умный менеджер задач"""
     pass
+
 
 @cli.command()
 def hello():
-    """Приветственное сообщение"""
-    click.echo("Привет! Это Smart Task CLI")
+    """Показать приветствие"""
+    click.echo("Привет от Smart Task CLI!")
 
-def main():
+
+if __name__ == '__main__':
     cli()
-
-if __name__ == "__main__":
-    main()

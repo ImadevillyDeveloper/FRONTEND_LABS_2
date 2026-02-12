@@ -1,22 +1,13 @@
-"""
-Модель задачи для менеджера задач
-"""
+import datetime as dt
 
-from datetime import datetime
-from dataclasses import dataclass, field
-from typing import Optional
 
-@dataclass
 class Task:
-    """Класс задачи с минимальными полями"""
-    
-    # Обязательные поля
-    title: str
-    description: Optional[str] = None
-    status: str = "todo"  # todo, in_progress, done
-    created_at: datetime = field(default_factory=datetime.now)
-    id: Optional[int] = None
-    
-    def __str__(self) -> str:
-        """Строковое представление задачи"""
-        return f"Задача {self.id}: {self.title} ({self.status})"
+    def __init__(self, id: int, title: str, description: str = ''):
+        self.id = id
+        self.title = title
+        self.description = description
+        self.status = 'pending'
+        self.created_at = dt.datetime.now()
+
+    def __str__(self):
+        return f'[{self.id}] {self.title} - {self.status}'
